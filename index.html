@@ -2,6 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>
+// Die Seite beginnt immer oben, auch nach dem Neuladen oder über einen Link mit #.
+history.scrollRestoration='manual';if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+</script>
 <title>Rille für Mac</title>
 <meta name="description" content="Kostenlose Mac-App: Der laufende Song dreht sich als Schallplatte oben am Bildschirm. Free Mac app: the song you are playing spins as a record at the top of your screen.">
 <link rel="canonical" href="https://rille-app.github.io/">
@@ -68,6 +72,7 @@ nav.weg{opacity:0;visibility:hidden}
 .wahl button{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}.wahl button:hover{background:#523327}.wahl button[aria-pressed=true]{background:var(--etikett);color:var(--schwarz)}
 #monitor{position:relative;aspect-ratio:16/10;border:clamp(6px,1vw,12px) solid #000;border-radius:clamp(16px,2vw,24px);box-shadow:0 0 0 2px #6b5046;overflow:hidden;background:#3a1c36}
 #monitor>div{position:absolute;inset:0}
+#testen header p+p{margin-top:-4px}#widgetwahl{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:18px}
 .hinweis{margin-top:18px;font-weight:650}
 .fein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(24px,4vw,56px);margin:28px auto 0;padding:0;list-style:none;font-size:15px;color:#d9c4ba}
 [hidden]{display:none!important}
@@ -185,7 +190,7 @@ footer .klein{max-width:72ch;color:#d9c4ba}
   <h1><span lang="de">Der Plattenspieler am oberen Rand deines Macs</span><span lang="en">The record player at the top of your Mac</span></h1>
   <p><span lang="de">Rille zeigt den laufenden Song als drehende Schallplatte. Fahr mit der Maus nach oben, und du kannst pausieren, spulen und die nächste Playlist aussuchen.</span><span lang="en">Rille shows the song you’re playing as a spinning record. Move your mouse to the top of the screen to pause, skip around or pick the next playlist.</span></p>
   <a class="laden" href="download/Rille.dmg" data-goatcounter-click="download-oben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3h3v9.200l3.400-3.400 2.100 2.100-7 7-7-7 2.100-2.100 3.400 3.400zM4 19h16v2.500H4z"/></svg><span lang="de">Kostenlos für Mac laden</span><span lang="en">Download free for Mac</span></a>
-  <small><span lang="de">macOS 13 oder neuer, Apple- und Intel-Chips, 1,4 MB. Beim ersten Öffnen braucht es <a href="#start">einen Schritt mehr</a>.</span><span lang="en">macOS 13 or later, Apple and Intel chips, 1.4 MB. The first launch takes <a href="#start">one extra step</a>.</span></small>
+  <small><span lang="de">macOS 13 oder neuer, Apple- und Intel-Chips, 1,5 MB. Beim ersten Öffnen braucht es <a href="#start">einen Schritt mehr</a>.</span><span lang="en">macOS 13 or later, Apple and Intel chips, 1.5 MB. The first launch takes <a href="#start">one extra step</a>.</span></small>
   <small class="handy"><span lang="de">Rille läuft nur auf dem Mac. Öffne diese Seite dort zum Laden.</span><span lang="en">Rille only runs on a Mac. Open this page there to download it.</span></small>
  </div>
  <div id="rund" aria-hidden="true"><svg viewBox="0 0 1500 1500"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="#ffb08f" stop-opacity="0"/><stop offset=".4" stop-color="#ffb08f" stop-opacity=".34"/><stop offset=".47" stop-color="#ffb08f" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#fff" stop-opacity=".13"/><stop offset=".74" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="750" cy="750" r="750" fill="#140a07"/><circle cx="750" cy="750" r="745" fill="url(#g1)"/><g id="ringe" fill="none" stroke="#140a07" stroke-width="3"></g><circle cx="750" cy="750" r="746" fill="none" stroke="#ffb08f" stroke-opacity=".5" stroke-width="2"/></svg></div>
@@ -193,14 +198,21 @@ footer .klein{max-width:72ch;color:#d9c4ba}
 
 <main>
 <section id="testen"><div class="band">
- <header><h2><span lang="de">Jetzt auch auf dem Sperrbildschirm</span><span lang="en">Now on your lock screen too</span></h2>
+ <header><h2><span lang="de">Neu: das Widget zum Hinlegen, wo du willst</span><span lang="en">New: a widget you can put anywhere</span></h2>
+ <p><span lang="de">Das Widget gibt es in drei Größen. Es schwebt über allen Fenstern, benimmt sich wie ein normales Fenster oder liegt hinten auf dem Schreibtisch.</span><span lang="en">The widget comes in three sizes. It floats above all windows, acts like a normal window or stays back on the desktop.</span></p>
  <p><span lang="de">Ist der Mac gesperrt, liegt die Platte als kleine Karte unter der Uhr. Ein Klick macht sie groß, mit Playlists, mitlaufendem Songtext und einer Wiedergabeliste zum Umsortieren.</span><span lang="en">When your Mac is locked, the record sits on a small card below the clock. Click it for the full view with playlists, lyrics that follow along and a queue you can reorder.</span></p></header>
  <div id="wahlen">
-  <div class="wahl" role="group" aria-label="Bildschirm / Screen" data-wahl="ort"><button type="button" id="w-sperre" data-wert="sperre" aria-pressed="true"><span lang="de">Gesperrt</span><span lang="en">Locked</span></button><button type="button" id="w-tisch" data-wert="tisch" aria-pressed="false"><span lang="de">Schreibtisch</span><span lang="en">Desktop</span></button></div>
+  <div class="wahl" role="group" aria-label="Bildschirm / Screen" data-wahl="ort"><button type="button" id="w-widget" data-wert="widget" aria-pressed="true">Widget</button><button type="button" id="w-sperre" data-wert="sperre" aria-pressed="false"><span lang="de">Gesperrt</span><span lang="en">Locked</span></button><button type="button" id="w-tisch" data-wert="tisch" aria-pressed="false"><span lang="de">Insel</span><span lang="en">Island</span></button></div>
   <div class="wahl" role="group" aria-label="Aussehen / Look" data-wahl="aussehen"><button type="button" id="w-platte" data-wert="platte" aria-pressed="true"><span lang="de">Platte</span><span lang="en">Record</span></button><button type="button" id="w-huelle" data-wert="huelle" aria-pressed="false"><span lang="de">Hülle</span><span lang="en">Sleeve</span></button><button type="button" id="w-cover" data-wert="cover" aria-pressed="false">Cover</button></div>
   <div class="wahl" role="group" aria-label="Design" data-wahl="design"><button type="button" id="w-farben" data-wert="farben" aria-pressed="true"><span lang="de">Farben vom Cover</span><span lang="en">Cover colours</span></button><button type="button" id="w-glas" data-wert="glas" aria-pressed="false">Liquid Glass</button></div>
  </div>
- <div id="monitor"><div id="m-sperre"></div><div id="m-tisch" hidden></div></div>
+
+ <div id="widgetwahl">
+  <div class="wahl" role="group" aria-label="Größe / Size" data-wahl="groesse"><button type="button" data-wert="klein" aria-pressed="false"><span lang="de">Klein</span><span lang="en">Small</span></button><button type="button" data-wert="mittel" aria-pressed="true"><span lang="de">Mittel</span><span lang="en">Medium</span></button><button type="button" data-wert="gross" aria-pressed="false"><span lang="de">Groß</span><span lang="en">Large</span></button></div>
+  <div class="wahl" role="group" aria-label="Platz / Placement" data-wahl="platz"><button type="button" data-wert="oben" aria-pressed="true"><span lang="de">Über allen Fenstern</span><span lang="en">Above all windows</span></button><button type="button" data-wert="normal" aria-pressed="false"><span lang="de">Wie ein Fenster</span><span lang="en">Like a window</span></button><button type="button" data-wert="unten" aria-pressed="false"><span lang="de">Auf dem Schreibtisch</span><span lang="en">On the desktop</span></button></div>
+ </div>
+ <div id="monitor"><div id="m-sperre"></div><div id="m-tisch" hidden></div><div id="m-widget"></div></div>
+ <p class="hinweis" data-ort="widget"><span lang="de">Zieh das Widget und die Fenster mit der Maus oder dem Finger herum. Ein Rechtsklick auf das Widget oder ein Klick auf die kleine Platte oben rechts öffnet sein Menü.</span><span lang="en">Drag the widget and the windows around with your mouse or finger. Right-click the widget, or click the little record at the top right, to open its menu.</span></p>
  <p class="hinweis" data-ort="sperre"><span lang="de">Klick auf die Karte. Danach kannst du Songs in der Liste verschieben oder den Songtext mitlaufen lassen.</span><span lang="en">Click the card. Then drag songs around in the queue or let the lyrics follow along.</span></p>
  <p class="hinweis" data-ort="tisch" hidden><span lang="de">Die Insel klappt zu, wenn die Maus sie verlässt, und wieder auf, wenn sie zurückkommt.</span><span lang="en">The island closes when your mouse leaves it and opens again when it comes back.</span></p>
  <ul class="fein">
@@ -338,16 +350,19 @@ $('ringe').innerHTML=Array.from({length:30},(_,i)=>`<circle cx="750" cy="750" r=
 const blick=new IntersectionObserver(es=>{for(const e of es)e.target.firstChild?.contentWindow?.postMessage({sichtbar:e.isIntersecting},'*')});
 const namen={de:{'':'Rille zum Ausprobieren',liste:'Bibliothek von Rille',ablage:'Dateiablage von Rille',ton:'Lautsprecherauswahl von Rille'},en:{'':'Try Rille',liste:'Rille library',ablage:'Rille file shelf',ton:'Rille speaker picker'}};
 // Der große Bildschirm zum Ausprobieren: Sperrbildschirm oder Schreibtisch, beide mit derselben Wahl
-const wahl={ort:'sperre',aussehen:'platte',design:'farben'};let zuSehen=true;
-const sag=(o,m)=>$('m-'+o).firstChild?.contentWindow?.postMessage(m,'*'),kleid=o=>{sag(o,{aussehen:wahl.aussehen,design:wahl.design});sag(o,{sichtbar:zuSehen&&o===wahl.ort})};
-function monitor(){for(const o of['sperre','tisch']){const d=$('m-'+o),da=o===wahl.ort;d.hidden=!da;if(da&&!d.firstChild){const f=document.createElement('iframe'),s=wurzel.lang;f.title=s==='de'?(o==='sperre'?'Sperrbildschirm zum Ausprobieren':'Schreibtisch mit Insel zum Ausprobieren'):(o==='sperre'?'Try the lock screen':'Try the desktop island');f.src=o==='sperre'?'sperre.html#'+s:'insel.html#tisch-'+s;f.onload=()=>kleid(o);d.append(f)}else kleid(o)}
- for(const h of document.querySelectorAll('.hinweis'))h.hidden=h.dataset.ort!==wahl.ort}
+const wahl={ort:'widget',groesse:'mittel',platz:'oben',aussehen:'platte',design:'farben'};let zuSehen=true;
+const sag=(o,m)=>$('m-'+o).firstChild?.contentWindow?.postMessage(m,'*'),kleid=o=>{sag(o,{aussehen:wahl.aussehen,design:wahl.design});if(o==='widget')sag(o,{widget:{groesse:wahl.groesse,platz:wahl.platz}});sag(o,{sichtbar:zuSehen&&o===wahl.ort})};
+function monitor(){for(const o of['sperre','tisch','widget']){const d=$('m-'+o),da=o===wahl.ort;d.hidden=!da;if(da&&!d.firstChild){const f=document.createElement('iframe'),s=wurzel.lang;f.title=o==='widget'?(s==='de'?'Widget zum Ausprobieren':'Try the widget'):s==='de'?(o==='sperre'?'Sperrbildschirm zum Ausprobieren':'Schreibtisch mit Insel zum Ausprobieren'):(o==='sperre'?'Try the lock screen':'Try the desktop island');f.src=o==='widget'?'widget.html#'+s:o==='sperre'?'sperre.html#'+s:'insel.html#tisch-'+s;f.onload=()=>kleid(o);d.append(f)}else kleid(o)}
+ for(const h of document.querySelectorAll('.hinweis'))h.hidden=h.dataset.ort!==wahl.ort;$('widgetwahl').hidden=wahl.ort!=='widget'}
+$('widgetwahl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement.dataset.wahl;wahl[g]=b.dataset.wert;if(g==='groesse'&&wahl.platz==='aus')wahl.platz='oben';widgetKnoepfe();kleid('widget')};
+const widgetKnoepfe=()=>{for(const g of $('widgetwahl').children)for(const x of g.children)x.setAttribute('aria-pressed',x.dataset.wert===wahl[g.dataset.wahl])};
+addEventListener('message',e=>{if(e.data?.widget&&e.source===$('m-widget').firstChild?.contentWindow){Object.assign(wahl,{groesse:e.data.widget.groesse,platz:e.data.widget.platz});widgetKnoepfe()}});
 $('wahlen').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement;wahl[g.dataset.wahl]=b.dataset.wert;for(const x of g.children)x.setAttribute('aria-pressed',x===b);monitor()};
-const monitorBlick=new IntersectionObserver(es=>{zuSehen=es.at(-1).isIntersecting;for(const o of['sperre','tisch'])kleid(o)});monitorBlick.observe($('monitor'));
+const monitorBlick=new IntersectionObserver(es=>{zuSehen=es.at(-1).isIntersecting;for(const o of['sperre','tisch','widget'])kleid(o)});monitorBlick.observe($('monitor'));
 function zeige(s){document.querySelector('nav').classList.remove('weg');wurzel.lang=s;for(const i of['de','en'])$(i).setAttribute('aria-pressed',i===s);
  for(const d of document.querySelectorAll('[data-szene]')){const f=document.createElement('iframe'),n=d.dataset.szene;f.title=namen[s][n];f.src='insel.html#'+n+'-'+s;
   f.onload=()=>{blick.unobserve(d);blick.observe(d)};d.replaceChildren(f)}
- for(const o of['sperre','tisch'])$('m-'+o).replaceChildren();monitor()}
+ for(const o of['sperre','tisch','widget'])$('m-'+o).replaceChildren();monitor()}
 for(const i of['de','en'])$(i).onclick=()=>{if(wurzel.lang===i)return;try{localStorage.setItem('rille-sprache',i)}catch{}zeige(i)};
 zeige(wurzel.lang);
 addEventListener('message',e=>{if(typeof e.data?.breit==='boolean'&&e.source===$('insel').firstChild?.contentWindow)document.querySelector('nav').classList.toggle('weg',e.data.breit)});
