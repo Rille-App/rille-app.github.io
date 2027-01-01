@@ -111,6 +111,37 @@ code{flex:1;padding:12px 14px;border-radius:9px;background:var(--schwarz);color:
 #netz .zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.500fr);gap:24px clamp(28px,5vw,80px)}
 #netz ul{margin:0;padding:0;list-style:none}#netz li{padding:16px 0;border-top:2px solid var(--schwarz)}#netz li b{display:block}
 
+#meinungen{background:#3a1c36;color:#fff}
+#meinungen .zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.500fr);gap:36px clamp(28px,5vw,80px);align-items:center}
+#meinungen .zwei>div:first-child{display:grid;gap:18px;justify-items:start}
+#meinungen .laden{margin-top:8px;border:0;font-family:inherit;cursor:pointer;background:var(--etikett);color:var(--schwarz)}#meinungen .laden:hover{background:#ffe8c6}
+#meinungen .klein{color:#ecd9e6}
+/* Jede Meinung ist eine Plattenhülle, aus der rechts die Platte schaut */
+/* Ohne Meinungen fragt die Überschrift, statt etwas anzukündigen */
+#meinungen:has(.leer) .voll,#meinungen:not(:has(.leer)) .erst{display:none}
+#huellen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 50px;padding-right:38px}
+.huelle{position:relative;margin:0;color:var(--schwarz)}
+.huelle::before{content:"";position:absolute;right:-38px;top:50%;height:min(88%,230px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,#f0613d 0 30%,#0000 30.500%),repeating-radial-gradient(circle,#140a07 0 5px,#33221b 5px 6px)}
+.huelle>div{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:210px;height:100%;padding:24px;border-radius:6px;background:var(--etikett);box-shadow:8px 0 14px -6px rgb(0 0 0/.55)}
+.huelle:nth-child(3n+2)>div{background:#ff8a66}.huelle:nth-child(3n)>div{background:#8fd0d6}
+.huelle blockquote{margin:0;font-size:18px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}.huelle figcaption{font-weight:700;overflow-wrap:anywhere}
+.huelle.leer>div{justify-content:flex-end;min-height:clamp(230px,24vw,310px)}.huelle.leer::before{height:88%}.huelle.leer b{max-width:13ch;font:800 clamp(26px,3vw,38px)/1.08 Anybody,"Arial Black",system-ui,sans-serif;font-stretch:118%}
+#formular{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);padding:28px;border:0;border-radius:20px;background:#fff;color:var(--schwarz)}#formular::backdrop{background:rgb(20 10 7/.65)}
+#formular form{display:grid;gap:16px;margin-top:14px}#formular label{display:grid;gap:6px;font-weight:650}#formular .ja{grid-template-columns:24px 1fr;gap:12px;font-weight:400}#formular .ja input{width:22px;height:22px;margin:2px 0;accent-color:var(--tomate)}
+#formular textarea,#formular input[type=text]{width:100%;padding:11px 13px;border:2px solid #7c6a62;border-radius:10px;background:#fff;color:inherit;font:inherit;resize:vertical}
+#formular .knoepfe{display:flex;flex-wrap:wrap;gap:10px}#formular button{min-height:48px;padding:0 22px;border:2px solid var(--schwarz);border-radius:24px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}#formular button[type=submit]{background:var(--schwarz);color:#fff}
+#formular fieldset{margin:0;padding:0;border:0}#formular legend{padding:0;font-weight:650}
+/* Sterne: von rechts nach links im Code, damit :checked ~ label alle links davon füllt */
+.wahlsterne{display:flex;flex-direction:row-reverse;justify-content:flex-end;position:relative;margin-left:-6px}.wahlsterne input{position:absolute;opacity:0;pointer-events:none;width:44px;height:44px;margin:0}
+#formular .wahlsterne label{display:block;width:44px;height:44px;padding:6px;cursor:pointer}.wahlsterne svg{display:block;width:32px;height:32px;fill:#fff;stroke:var(--schwarz);stroke-width:1.600;stroke-linejoin:round}
+.wahlsterne input:checked~label svg{fill:#ffc93c}@media(hover:hover){.wahlsterne label:hover svg,.wahlsterne label:hover~label svg{fill:#ffc93c}}
+.wahlsterne input:focus-visible+label{outline:3px solid var(--schwarz);border-radius:8px}
+#f-fehler{color:#a3200d;font-weight:650}
+.sterne{display:flex;gap:3px}.sterne span{display:grid}.sterne svg{grid-area:1/1;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linejoin:round}.sterne svg.an{fill:currentColor}
+#schnitt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-weight:650}#schnitt strong{font:800 40px/1 Anybody,"Arial Black",system-ui,sans-serif;font-stretch:118%;color:#ffc93c}#schnitt .sterne{color:#ffc93c}
+.huelle blockquote:empty{display:none}.huelle blockquote{margin-top:-8px;flex:1}
+#mehr{justify-self:start;min-height:44px;padding:0 20px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}#rechts{display:grid;gap:26px}
+
 @media(min-width:620px) and (max-width:1180px){#zurspende{display:none}}
 #spende{background:#14707e;color:#fff}
 #spende .zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);gap:32px clamp(28px,5vw,80px);align-items:center}
@@ -135,7 +166,7 @@ footer .klein{max-width:72ch;color:#d9c4ba}
 @media(max-width:860px){
  .szene,.szene.um{grid-template-columns:minmax(0,1fr)}.szene.um .schirm{order:0}
  .mehr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- #netz .zwei,#spende .zwei{grid-template-columns:minmax(0,1fr)}
+ #netz .zwei,#spende .zwei,#meinungen .zwei{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
  #start ol{grid-template-columns:minmax(0,1fr)}
@@ -229,6 +260,54 @@ footer .klein{max-width:72ch;color:#d9c4ba}
   <div class="app"><h3><span lang="de">TIDAL, YouTube Music und andere</span><span lang="en">TIDAL, YouTube Music and others</span></h3><p><strong><span lang="de">Nur die Grundsteuerung</span><span lang="en">Basic controls only</span></strong></p><p><span lang="de">Song sehen, pausieren und weiterschalten, auch wenn die Musik im Browser läuft. Playlists und Suche gibt es hier nicht.</span><span lang="en">See the song, pause and skip, even when the music plays in your browser. No playlists or search here.</span></p></div>
  </div>
 </div></section>
+
+<section id="meinungen"><div class="band"><div class="zwei">
+ <div><h2 class="voll"><span lang="de">Was andere über Rille sagen</span><span lang="en">What people say about Rille</span></h2><h2 class="erst"><span lang="de">Wie gefällt dir Rille?</span><span lang="en">How do you like Rille?</span></h2>
+  <p id="schnitt" hidden></p>
+  <p><span lang="de">Vergib bis zu fünf Sterne und schreib dazu, was dir gefällt oder noch fehlt.</span><span lang="en">Give up to five stars and tell us what you like or what’s missing.</span></p>
+  <button class="laden" id="meinen" type="button"><span lang="de">Rille bewerten</span><span lang="en">Rate Rille</span></button>
+  <p class="klein"><span lang="de">Bewertungen erscheinen sofort und ungeprüft. Ob jemand Rille wirklich benutzt, wissen wir nicht. Gespeichert werden sie bei Google Firebase.</span><span lang="en">Ratings appear right away and unchecked. We can’t tell whether someone really uses Rille. They’re stored with Google Firebase.</span></p></div>
+ <div id="rechts"><div id="huellen" aria-live="polite"><figure class="huelle leer"><div><b><span lang="de">Hier ist Platz für die erste Bewertung</span><span lang="en">Room for the first rating</span></b></div></figure></div><button id="mehr" type="button" hidden><span lang="de">Mehr anzeigen</span><span lang="en">Show more</span></button></div>
+</div></div></section>
+<dialog id="formular" aria-labelledby="f-t"><h3 id="f-t"><span lang="de">Wie gefällt dir Rille?</span><span lang="en">How do you like Rille?</span></h3>
+<form><fieldset><legend><span lang="de">Sterne</span><span lang="en">Stars</span></legend><div class="wahlsterne"><input type="radio" name="sterne" id="s5" value="5" required><label for="s5" title="5" aria-label="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/></svg></label><input type="radio" name="sterne" id="s4" value="4" required><label for="s4" title="4" aria-label="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/></svg></label><input type="radio" name="sterne" id="s3" value="3" required><label for="s3" title="3" aria-label="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/></svg></label><input type="radio" name="sterne" id="s2" value="2" required><label for="s2" title="2" aria-label="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/></svg></label><input type="radio" name="sterne" id="s1" value="1" required><label for="s1" title="1" aria-label="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/></svg></label></div></fieldset>
+<label><span><span lang="de">Deine Meinung (freiwillig)</span><span lang="en">Your opinion (optional)</span></span><textarea id="f-text" rows="4" maxlength="300"></textarea></label>
+<label><span><span lang="de">Name oder Spitzname (freiwillig)</span><span lang="en">Name or nickname (optional)</span></span><input id="f-name" type="text" maxlength="40" autocomplete="off"></label>
+<label class="ja"><input id="f-ja" type="checkbox" required><span><span lang="de">Alle dürfen meine Bewertung mit diesem Namen auf der Webseite sehen.</span><span lang="en">Everyone may see my rating with this name on the website.</span></span></label>
+<p id="f-fehler" role="alert" hidden></p>
+<div class="knoepfe"><button type="submit" id="f-ab"><span lang="de">Absenden</span><span lang="en">Submit</span></button><button type="button" id="f-zu"><span lang="de">Abbrechen</span><span lang="en">Cancel</span></button></div></form></dialog>
+<script>
+// Bewertungen: liegen in Firestore (Projekt rille-bewertungen), Regeln in firestore.rules. Ohne Projekt (Vorschau) bleiben sie im Speicher der Seite.
+{const PROJEKT='rille-bewertungen',SEITE=12,$=i=>document.getElementById(i),de=()=>document.documentElement.lang=='de';
+const basis=(window.FIRESTORE||'https://firestore.googleapis.com')+'/v1/projects/'+PROJEKT+'/databases/(default)/documents';
+const frage=async(wo,was)=>{const a=await fetch(basis+wo,{method:'POST',body:JSON.stringify(was)});if(!a.ok)throw Error(a.status);return a.json()};
+const von={from:[{collectionId:'bewertungen'}]},probe=[];
+const lager=PROJEKT?{
+ async schnitt(){const f=(await frage(':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:von,aggregations:[{alias:'n',count:{}},{alias:'s',avg:{field:{fieldPath:'sterne'}}}]}}))[0].result.aggregateFields;return[+f.n.integerValue,+(f.s.doubleValue??f.s.integerValue??0)]},
+ async liste(ab){return(await frage(':runQuery',{structuredQuery:{...von,orderBy:[{field:{fieldPath:'zeit'},direction:'DESCENDING'}],offset:ab,limit:SEITE}})).filter(z=>z.document).map(z=>{const f=z.document.fields;return{sterne:+f.sterne.integerValue,text:f.text.stringValue,name:f.name.stringValue}})},
+ async neu(b){const id=Array.from(crypto.getRandomValues(new Uint8Array(15)),x=>x.toString(36).padStart(2,'0')).join('');
+  await frage(':commit',{writes:[{update:{name:basis.slice(basis.indexOf('projects/'))+'/bewertungen/'+id,fields:{sterne:{integerValue:b.sterne},text:{stringValue:b.text},name:{stringValue:b.name}}},updateTransforms:[{fieldPath:'zeit',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})}
+}:{async schnitt(){return[probe.length,probe.reduce((s,b)=>s+b.sterne,0)/(probe.length||1)]},async liste(ab){return probe.slice(ab,ab+SEITE)},async neu(b){probe.unshift(b)}};
+const stern=document.querySelector('.wahlsterne svg');
+const sterne=n=>{const e=document.createElement('div');e.className='sterne';e.setAttribute('role','img');e.setAttribute('aria-label',n.toLocaleString(de()?'de':'en',{maximumFractionDigits:1})+(de()?' von 5 Sternen':' out of 5 stars'));for(let i=1;i<=5;i++){const s=stern.cloneNode(true),p=Math.max(0,Math.min(1,n-i+1)),k=document.createElement('span');k.append(s);if(p){const v=s.cloneNode(true);v.classList.add('an');v.style.clipPath=`inset(0 ${100-p*100}% 0 0)`;k.append(v)}e.append(k)}return e};
+// Fremde Texte kommen nur über textContent auf die Seite
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e},zwei=(a,b)=>{const e=document.createElement('span');for(const[l,x]of[['de',a],['en',b]]){const s=el('span',x);s.lang=l;e.append(s)}return e};
+const huelle=b=>{const f=document.createElement('figure'),i=document.createElement('div'),c=document.createElement('figcaption');f.className='huelle';c.append(b.name||zwei('Ohne Namen','Anonymous'));i.append(sterne(b.sterne),el('blockquote',b.text),c);f.append(i);return f};
+let da=0;
+const zeige=async()=>{const[[n,s],l]=await Promise.all([lager.schnitt(),lager.liste(0)]);if(!n||!l.length)return;da=l.length;$('huellen').replaceChildren(...l.map(huelle));$('mehr').hidden=da>=n;
+ const z=k=>s.toLocaleString(k,{minimumFractionDigits:1,maximumFractionDigits:1});const w=document.createElement('strong');w.append(zwei(z('de'),z('en')));$('schnitt').replaceChildren(w,sterne(s),zwei(n==1?'1 Bewertung':n+' Bewertungen',n==1?'1 rating':n+' ratings'));$('schnitt').hidden=false};
+$('mehr').addEventListener('click',async()=>{try{const l=await lager.liste(da);da+=l.length;$('huellen').append(...l.map(huelle));if(l.length<SEITE)$('mehr').hidden=true}catch{}});
+// Erst laden, wenn der Bereich in die Nähe kommt
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();zeige().catch(()=>{})}},{rootMargin:'600px'}).observe($('meinungen'));
+const d=$('formular'),fehler=(a,b)=>{$('f-fehler').replaceChildren(zwei(a,b));$('f-fehler').hidden=false};
+$('meinen').addEventListener('click',()=>{$('f-fehler').hidden=true;d.showModal()});$('f-zu').addEventListener('click',()=>d.close());
+d.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b={sterne:+f.sterne.value,text:$('f-text').value.trim(),name:$('f-name').value.trim()};
+ if(/https?:|www\.|@/i.test(b.text+' '+b.name))return fehler('Bitte ohne Links und E-Mail-Adressen.','Please leave out links and email addresses.');
+ if(merk())return fehler('Du hast Rille in diesem Browser schon bewertet.','You’ve already rated Rille in this browser.');
+ $('f-ab').disabled=true;try{await lager.neu(b)}catch{$('f-ab').disabled=false;return fehler('Das hat nicht geklappt. Versuch es später noch einmal.','That didn’t work. Please try again later.')}
+ $('f-ab').disabled=false;merk(1);f.reset();d.close();zeige().catch(()=>{})});
+const merk=x=>{if(!PROJEKT)return;try{if(x)localStorage.setItem('rille-bewertet','1');return localStorage.getItem('rille-bewertet')}catch{}}}
+</script>
 
 <section id="start"><div class="band">
  <header><h2><span lang="de">So öffnest du Rille beim ersten Mal</span><span lang="en">Opening Rille for the first time</span></h2>
