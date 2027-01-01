@@ -111,16 +111,31 @@ code{flex:1;padding:12px 14px;border-radius:9px;background:var(--schwarz);color:
 #netz .zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.500fr);gap:24px clamp(28px,5vw,80px)}
 #netz ul{margin:0;padding:0;list-style:none}#netz li{padding:16px 0;border-top:2px solid var(--schwarz)}#netz li b{display:block}
 
+@media(min-width:620px) and (max-width:1180px){#zurspende{display:none}}
+#spende{background:#14707e;color:#fff}
+#spende .zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);gap:32px clamp(28px,5vw,80px);align-items:center}
+#spende .zwei>div{display:grid;gap:18px;justify-items:start}
+#spende .laden{margin-top:8px;background:var(--etikett);color:var(--schwarz)}#spende .laden:hover{background:#ffe8c6}
+#spende svg.kasten{display:block;width:100%;height:auto;overflow:visible}
+.muenze{transition:transform .25s}
+#spende:has(.laden:hover) .muenze{transform:translateY(-10px)}
+#spende.ein .muenze{animation:muenze .75s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes muenze{to{transform:translateY(128px)}}
+.scheibe{transform-origin:200px 215px}#spende.ein .scheibe{animation:scheibe 2.600s .7s linear infinite}
+@keyframes scheibe{to{transform:rotate(1turn)}}
+.arm{transform-origin:368px 120px;transition:transform .6s .5s}#spende.ein .arm{transform:rotate(24deg)}
+@media(prefers-reduced-motion:reduce){#spende *{animation:none!important;transition:none!important}}
+
 footer{background:var(--schwarz);color:#fff}
 footer .band{display:grid;gap:28px;justify-items:center;text-align:center}
 footer .laden{background:var(--tomate);color:var(--schwarz)}footer .laden:hover{background:#ff7d5c}
 footer .klein{max-width:72ch;color:#d9c4ba}
 
-@media(max-width:1080px){nav a.weg{display:none}}
+@media(max-width:1240px){nav a.weg{display:none}}
 @media(max-width:860px){
  .szene,.szene.um{grid-template-columns:minmax(0,1fr)}.szene.um .schirm{order:0}
  .mehr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- #netz .zwei{grid-template-columns:minmax(0,1fr)}
+ #netz .zwei,#spende .zwei{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
  #start ol{grid-template-columns:minmax(0,1fr)}
@@ -148,7 +163,7 @@ footer .klein{max-width:72ch;color:#d9c4ba}
  <nav>
   <div><a id="marke" href="#kopf"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><circle cx="16" cy="16" r="7" fill="#ffd9a0"/><circle cx="16" cy="16" r="2"/></svg>Rille</a>
    <a class="weg" href="#testen"><span lang="de">Ausprobieren</span><span lang="en">Try it</span></a><a class="weg" href="#start"><span lang="de">Installieren</span><span lang="en">Install</span></a></div>
-  <div id="wahl" role="group" aria-label="Sprache / Language"><button id="de" type="button">Deutsch</button><button id="en" type="button">English</button></div>
+  <div><a id="zurspende" href="#spende"><span lang="de">Unterstützen</span><span lang="en">Support</span></a><div id="wahl" role="group" aria-label="Sprache / Language"><button id="de" type="button">Deutsch</button><button id="en" type="button">English</button></div></div>
  </nav>
  <div class="text">
   <h1><span lang="de">Der Plattenspieler am oberen Rand deines Macs</span><span lang="en">The record player at the top of your Mac</span></h1>
@@ -244,6 +259,21 @@ footer .klein{max-width:72ch;color:#d9c4ba}
 </div></div></section>
 </main>
 
+<section id="spende"><div class="band"><div class="zwei">
+ <div><h2><span lang="de">Unterstütze Rille</span><span lang="en">Support Rille</span></h2>
+  <p><span lang="de">Rille kostet nichts, und alle Funktionen sind auch ohne Spende da. Wenn dir die App gefällt, kannst du freiwillig etwas in den Plattenspieler werfen.</span><span lang="en">Rille costs nothing, and every feature works without a donation. If you like the app, you’re welcome to drop something into the record player.</span></p>
+  <a class="laden" id="spenden" href="https://ko-fi.com/rilleapp" target="_blank" rel="noopener"><span lang="de">Unterstütze Rille</span><span lang="en">Support Rille</span></a>
+  <p class="klein"><span lang="de">Den Betrag wählst du auf Ko-fi, dort wird auch bezahlt. Eine Spendenbescheinigung gibt es nicht.</span><span lang="en">You choose the amount on Ko-fi, where the payment happens too. Donations aren’t tax-deductible.</span></p></div>
+ <svg class="kasten" viewBox="0 0 600 420" aria-hidden="true"><defs><clipPath id="schlitz"><path d="M430-80h160v258H430z"/></clipPath></defs>
+  <path d="M50 396h60v18H50zM490 396h60v18h-60z" fill="#140a07"/><rect y="24" width="600" height="380" rx="30" fill="#ffd9a0"/>
+  <circle cx="200" cy="215" r="166" fill="#f3b877"/><g class="scheibe"><circle cx="200" cy="215" r="156" fill="#140a07"/><g fill="none" stroke="#fff" stroke-opacity=".17"><circle cx="200" cy="215" r="140"/><circle cx="200" cy="215" r="122"/><circle cx="200" cy="215" r="104"/><circle cx="200" cy="215" r="86"/></g><path d="M200 215 98 98a156 156 0 0 1 48-29zM200 215l102 117a156 156 0 0 1-48 29z" fill="#fff" fill-opacity=".12"/><circle cx="200" cy="215" r="60" fill="#f0613d"/><path d="M176 184h48M164 197h40M172 238h56M182 250h36" fill="none" stroke="#140a07" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="215" r="7" fill="#ffd9a0"/></g>
+  <circle cx="368" cy="120" r="30" fill="#f3b877"/><g class="arm"><path d="M368 88v190l-10 34" fill="none" stroke="#1b8596" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M346 304l22 7-10 36-22-7z" fill="#1b8596"/><circle cx="368" cy="120" r="15" fill="#1b8596"/></g>
+  <rect x="444" y="160" width="128" height="36" rx="18" fill="#f3b877"/><rect x="456" y="172" width="104" height="12" rx="6" fill="#140a07"/>
+  <g clip-path="url(#schlitz)"><g class="muenze"><circle cx="508" cy="96" r="44" fill="#ffc93c" stroke="#140a07" stroke-width="6"/><circle cx="508" cy="96" r="32" fill="none" stroke="#140a07" stroke-width="3"/><path d="M503 112V80l17-4v30" fill="none" stroke="#140a07" stroke-width="5" stroke-linejoin="round"/><circle cx="497" cy="112" r="7"/><circle cx="514" cy="106" r="7"/></g></g>
+  <g fill="#140a07"><circle cx="478" cy="330" r="24"/><circle cx="540" cy="330" r="24"/></g><path d="M478 330v-18M540 330l13-13" stroke="#ffd9a0" stroke-width="5" stroke-linecap="round"/></svg>
+</div></div></section>
+<script>{const s=document.getElementById('spende');document.getElementById('spenden').addEventListener('click',e=>{s.classList.remove('ein');s.getBoundingClientRect();s.classList.add('ein');
+})}</script>
 <footer><div class="band">
  <h2><span lang="de">Leg eine Platte auf</span><span lang="en">Put a record on</span></h2>
  <a class="laden" href="download/Rille.dmg"><span lang="de">Rille kostenlos laden</span><span lang="en">Download Rille for free</span></a>
