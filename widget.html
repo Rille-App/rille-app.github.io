@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self'">
 <title>Rille als Widget</title>
 <style>
 /* Nachbau von sperre.swift mit denselben Maßen, Kurven und Zeiten. Alles steht in Punkten, #schirm wird als Ganzes skaliert. */
@@ -107,12 +107,11 @@ body{background:#176f86}
 /* Schreibtisch: Menüleiste, Insel und zwei Fenster, mit denen sich die drei Platzierungen vergleichen lassen */
 #leiste{z-index:5000;inset:0 0 auto;height:28px;display:flex;align-items:center;gap:18px;padding:0 14px;background:rgb(20 50 60/.38);color:#fff;font-size:13px;font-weight:500;white-space:nowrap}
 #leiste b{font-weight:700}#leiste i{flex:1}#zeichen{display:grid;place-items:center;width:34px;height:28px;border-radius:6px}#zeichen:hover,#zeichen[aria-expanded=true]{background:rgb(255 255 255/.28)}#zeichen svg{width:17px;height:17px}
-#insel{z-index:5001;top:0;left:50%;width:250px;height:28px;margin-left:-125px;padding:0 10px 0 11px;display:flex;align-items:center;gap:8px;border-radius:0 0 14px 14px;background:#000;box-shadow:0 8px 20px rgb(0 0 0/.3);font-size:12.500px;font-weight:600}
-#insel img{width:18px;height:18px;border-radius:50%;animation:rund 1.800s linear infinite;animation-play-state:paused}#insel span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#insel em{display:flex;align-items:center;gap:2px;height:13px}#insel em u{width:3px;height:30%;border-radius:2px;background:#fff}.an #insel em u{animation:puls .9s ease-in-out infinite alternate}.an #insel img{animation-play-state:running}#insel em u:nth-child(2){animation-delay:-.5s!important}#insel em u:nth-child(3){animation-delay:-.2s!important}#insel em u:nth-child(4){animation-delay:-.7s!important}
-.still *{animation-play-state:paused!important}
-@keyframes rund{to{transform:rotate(1turn)}}@keyframes puls{to{height:100%}}
-.hoch #leiste span{display:none}.hoch #leiste b{visibility:hidden}.hoch #leiste{gap:8px}.hoch #insel{width:176px;margin-left:-88px}
+/* Die echte Insel in einem eigenen Rahmen. Der Ausschnitt ist nur so groß wie nötig, sonst kämen daneben keine Klicks an. */
+#insel{z-index:5001;border:0;top:0;left:50%;width:880px;height:320px;margin-left:-440px;background:none;color-scheme:normal;clip-path:inset(0 280px 270px)}
+#insel.kurz{clip-path:inset(0 235px 190px)}#insel.offen{clip-path:inset(0 170px 110px)}#insel.breit{clip-path:inset(0 0 60px)}
+.hoch #insel{width:430px;margin-left:-215px;clip-path:inset(0 90px 280px)}.hoch #insel.kurz{clip-path:inset(0 40px 200px)}.hoch #insel.offen{clip-path:inset(0 0 130px)}
+.hoch #leiste span,.hoch #leiste time{display:none}.hoch #leiste b{visibility:hidden}.hoch #leiste{gap:8px}
 .f{border-radius:12px;overflow:hidden;background:#fffaf4;color:#2a1712;box-shadow:0 18px 44px rgb(40 8 20/.38),0 0 0 1px rgb(40 8 20/.14);display:flex;flex-direction:column}
 .f header{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;background:#f3e6da;font-weight:650;cursor:grab;touch-action:none}.f header:active{cursor:grabbing}.f header i{width:12px;height:12px;border-radius:50%;background:#d3bfb0}.f header b{flex:1;padding-right:52px;text-align:center}
 .f ul{list-style:none;margin:0;padding:18px 24px;font-size:16px;line-height:2.100}.f li::before{content:"";display:inline-block;width:13px;height:13px;margin-right:12px;border:1.500px solid #9b7c6c;border-radius:50%;vertical-align:-1px}.f li.ok{opacity:.55;text-decoration:line-through}.f li.ok::before{background:#1b8596;border-color:#1b8596}
@@ -284,22 +283,32 @@ S.prepend(rest);rest.append($('mac'),$('s1'),$('s2'),$('oeffnen'),$('gross'),$('
 w.append($('glas'),$('flaeche'),$('rahmen'),$('kunst'),$('klein'),laut,$('liste'));w.tabIndex=0;w.setAttribute('role','group');w.setAttribute('aria-label',W('Widget, mit den Pfeiltasten verschieben','Widget, move it with the arrow keys'));
 laut.lastChild.setAttribute('aria-label',W('Lautstärke','Volume'));laut.lastChild.oninput=e=>e.target.style.setProperty('--v',e.target.value+'%');
 const plattenbild='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="12" cy="12" r="6.500" fill="none" stroke="currentColor" stroke-opacity=".6"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/></svg>';
-const leiste=bau('div','leiste',W('<b>Notizen</b><span>Ablage</span><span>Bearbeiten</span>','<b>Notes</b><span>File</span><span>Edit</span>')+'<i></i><button id="zeichen" aria-haspopup="menu" aria-expanded="false">'+plattenbild+'</button><time></time>'),insel=bau('div','insel','<img alt=""><span></span><em><u></u><u></u><u></u><u></u></em>');insel.setAttribute('aria-hidden','true');
+const leiste=bau('div','leiste',W('<b>Notizen</b><span>Ablage</span><span>Bearbeiten</span>','<b>Notes</b><span>File</span><span>Edit</span>')+'<i></i><button id="zeichen" aria-haspopup="menu" aria-expanded="false">'+plattenbild+'</button><time></time>'),insel=bau('iframe','insel');insel.title=W('Insel zum Ausprobieren','Try the island');insel.src='insel.html#widget-'+sprache;
 const fenster=(titel,innen)=>{const e=bau('div','','<header><i></i><i></i><i></i><b>'+titel+'</b></header>'+innen);e.className='f';return e};
 const f1=fenster(W('Notizen','Notes'),'<ul>'+W('<li class="ok">Platten abstauben</li><li class="ok">Blumen gießen</li><li>Brot vom Markt holen</li><li>Fotos aussuchen</li><li>Kuchen backen</li>','<li class="ok">Dust the records</li><li class="ok">Water the plants</li><li>Get bread from the market</li><li>Pick out photos</li><li>Bake a cake</li>')+'</ul>'),f2=fenster(W('Bilder','Pictures'),'<div class="bilder">'+['glas','tide','kai','deck'].map(i=>`<img alt="" draggable="false" src="${bilder[i]}">`).join('')+'</div>');
-S.append(f1,f2,w,leiste,insel);$('zeichen').setAttribute('aria-label',W('Rille in der Menüleiste','Rille in the menu bar'));
-const zeigInsel=()=>{insel.children[1].textContent=song()[1];insel.firstChild.src=bildVonSong(nr())};new MutationObserver(zeigInsel).observe(seiten[0].t,{childList:true});
+S.classList.toggle('hoch',innerWidth<620);S.append(f1,f2,w,leiste,insel);$('zeichen').setAttribute('aria-label',W('Rille in der Menüleiste','Rille in the menu bar'));
+// Insel und Widget zeigen dieselbe Musik. Was sich hier ändert, geht an die Insel, und umgekehrt.
+const sagInsel=m=>insel.contentWindow?.postMessage(m,'*'),lautstaerke=laut.lastChild;let gesagt='',inselDa=false,zuUhr=0,letzte='oben';
+const merkmal=()=>[nr(),an,mix,loop,liste,basis,seit,lautstaerke.value].join('|'),spielstand=()=>{gesagt=merkmal();sagInsel({musik:{nr:nr(),folge:[...liste],pos:pos(),on:an,mix,loop,vol:+lautstaerke.value}})};
+setInterval(()=>{if(inselDa&&merkmal()!==gesagt)spielstand()},150);
+function hoere(m){const neu=m.nr!==nr(),um=m.folge.join()!==liste.join();liste=[...m.folge];jetzt=liste.indexOf(m.nr);mix=m.mix;loop=m.loop;lautstaerke.value=m.vol;lautstaerke.style.setProperty('--v',m.vol+'%');if(neu)wechsel(m.richtung);an=m.on;setze(m.pos);stand();if(um&&!neu)malen();gesagt=merkmal()}
+const inselKleid=()=>{sagInsel({aussehen:form,design:S.classList.contains('glas')?'glas':'farben'});sagInsel({wid:platz!=='aus'});sagInsel({sichtbar})};
+addEventListener('message',e=>{const d=e.data;if(!d)return;if(e.source!==insel.contentWindow){if(d.aussehen||typeof d.sichtbar==='boolean')setTimeout(inselKleid);return}
+ if(d.inselBereit){inselDa=true;inselKleid();spielstand()}if(d.musik)hoere(d.musik);if(d.widgetKnopf)stelle({platz:platz==='aus'?letzte:'aus'},true);
+ // Beim Zuklappen bleibt der Ausschnitt groß, bis die Bewegung zu Ende ist.
+ if(d.insel){clearTimeout(zuUhr);if(d.insel==='zu')zuUhr=setTimeout(()=>insel.className='',700);else{const g=['','kurz','offen','breit'];if(g.indexOf(d.insel)>=g.indexOf(insel.className))insel.className=d.insel;else zuUhr=setTimeout(()=>insel.className=d.insel,700)}}});
+addEventListener('pointerdown',()=>{if(insel.className&&insel.className!=='kurz')sagInsel({zu:true})},true);S.addEventListener('pointermove',e=>{if(insel.className&&e.pointerType==='mouse'&&!e.buttons)sagInsel({weg:true})});
 const zeigUhr=()=>leiste.lastChild.textContent=new Date().toLocaleTimeString(sprache,{hour:'numeric',minute:'2-digit'});zeigUhr();setInterval(zeigUhr,5000);
 // Ganz auf den Bildschirm, mit 8 Punkten Abstand wie in WidgetPlace.fit
 let B=1150,H=719;const rein=([x,y])=>{const[b,h]=MASS[groesse];return[Math.max(8,Math.min(B-8-b,x)),Math.max(36,Math.min(H-8-h,y))]};
 const lege=()=>{const[b,h]=MASS[groesse],[x,y]=rein(ecke||[B-b-24,H-h-24]);Object.assign(w.style,{left:x+'px',top:y+'px',width:b+'px',height:h+'px'})};
 const ebene=vorn=>{w.hidden=platz==='aus';if(platz==='oben')w.style.zIndex=4000;else if(platz==='unten')w.style.zIndex=1;else if(vorn)w.style.zIndex=++oben};
 const sperrLage=lage;lage=()=>{sperrLage();const hoch=innerWidth<620,alt=B;B=hoch?430:1150;mass=innerWidth/B;H=innerHeight/mass;Object.assign(st,{width:B+'px',height:H+'px',transform:`scale(${mass})`});
- if(alt!==B||!f1.style.left){ecke=null;const l=hoch?[[16,58,300,236],[112,276,302,268]]:[[84,88,420,300],[470,262,470,372]];[f1,f2].forEach((f,i)=>Object.assign(f.style,{left:l[i][0]+'px',top:l[i][1]+'px',width:l[i][2]+'px',height:l[i][3]+'px',zIndex:++oben}))}
+ if(alt!==B&&inselDa){inselDa=false;insel.className='';insel.contentWindow.location.reload()}if(alt!==B||!f1.style.left){ecke=null;const l=hoch?[[16,58,300,236],[112,276,302,268]]:[[84,88,420,300],[470,262,470,372]];[f1,f2].forEach((f,i)=>Object.assign(f.style,{left:l[i][0]+'px',top:l[i][1]+'px',width:l[i][2]+'px',height:l[i][3]+'px',zIndex:++oben}))}
  S.classList.remove('g-klein','g-mittel','g-gross');S.classList.add('g-'+groesse);const q=form==='huelle'?120/.76:form==='cover'?120:128/.9,k=groesse==='klein';
  for(const[n,v]of[['l','0px'],['o','0px'],['r','0px'],['u','0px'],['kx',k?'42px':'16px'],['ky',k?'10px':'16px'],['ks',(k?92:104)/q]])w.style.setProperty('--'+n,v);lege()};
 klapp=()=>{};$('flaeche').onclick=null;
-function stelle(neu,melden){const g=groesse;if(neu.groesse){groesse=neu.groesse;if(platz==='aus'&&!neu.platz)platz='oben'}if(neu.platz)platz=neu.platz;if(typeof neu.nurWidget==='boolean'){nurWidget=neu.nurWidget;if(nurWidget&&platz==='aus')platz='oben'}if(platz==='aus')nurWidget=false;insel.hidden=nurWidget;offen=groesse==='gross'&&platz!=='aus';lage();ebene(true);if(g!==groesse&&offen)malen(true);if(melden)parent.postMessage({widget:{groesse,platz,nurWidget}},'*')}
+function stelle(neu,melden){const g=groesse;if(neu.groesse){groesse=neu.groesse;if(platz==='aus'&&!neu.platz)platz='oben'}if(neu.platz)platz=neu.platz;if(typeof neu.nurWidget==='boolean'){nurWidget=neu.nurWidget;if(nurWidget&&platz==='aus')platz='oben'}if(platz==='aus')nurWidget=false;else letzte=platz;const wiederDa=insel.hidden&&!nurWidget;insel.hidden=nurWidget;sagInsel({wid:platz!=='aus'});if(neu.auf||wiederDa)sagInsel({auf:true});offen=groesse==='gross'&&platz!=='aus';lage();ebene(true);if(g!==groesse&&offen)malen(true);if(melden)parent.postMessage({widget:{groesse,platz,nurWidget}},'*')}
 // Ziehen geht überall außer auf Tasten, Liste und Lautstärke. Ein Klick auf den Balken springt im Song.
 function ziehe(griff,ding,ende){griff.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,input,#rolle,#text'))return;const x0=e.clientX,y0=e.clientY,l=ding.offsetLeft,t=ding.offsetTop;let los=false;ding.classList.remove('sanft');
   const zu=m=>{const x=(m.clientX-x0)/mass,y=(m.clientY-y0)/mass;if(m.pointerId!==e.pointerId||!los&&Math.hypot(x,y)<=3)return;if(!los){los=true;griff.setPointerCapture(e.pointerId);ding.classList.add('zieh')}ding.style.left=l+x+'px';ding.style.top=t+y+'px'},
