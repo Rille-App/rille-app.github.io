@@ -279,7 +279,7 @@ function uhr(){const n=new Date(),t=n.toLocaleTimeString(sprache,{hour:'numeric'
 // Das Widget: Karte, Liste und Lautstärke kommen in einen eigenen Kasten. Alles andere vom Sperrbildschirm bleibt ungesehen.
 const bau=(t,i,h='')=>{const e=document.createElement(t);if(i)e.id=i;e.innerHTML=h;return e},MASS={klein:[176,176],mittel:[400,136],gross:[400,580]};
 const w=bau('div','w'),rest=bau('div','rest'),laut=bau('div','laut','<svg viewBox="0 0 24 18"><path d="M3 6h3.500L11 2v14l-4.500-4H3z"/><path d="M14 6a4.500 4.500 0 0 1 0 6M16.800 3.500a8 8 0 0 1 0 11" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/></svg><input type="range" min="0" max="100" value="64" style="--v:64%">');
-let groesse='mittel',platz='oben',ecke=null,oben=10;
+let groesse='mittel',platz='oben',nurWidget=false,ecke=null,oben=10;
 S.prepend(rest);rest.append($('mac'),$('s1'),$('s2'),$('oeffnen'),$('gross'),$('uhr'),$('zu'));
 w.append($('glas'),$('flaeche'),$('rahmen'),$('kunst'),$('klein'),laut,$('liste'));w.tabIndex=0;w.setAttribute('role','group');w.setAttribute('aria-label',W('Widget, mit den Pfeiltasten verschieben','Widget, move it with the arrow keys'));
 laut.lastChild.setAttribute('aria-label',W('Lautstärke','Volume'));laut.lastChild.oninput=e=>e.target.style.setProperty('--v',e.target.value+'%');
@@ -299,7 +299,7 @@ const sperrLage=lage;lage=()=>{sperrLage();const hoch=innerWidth<620,alt=B;B=hoc
  S.classList.remove('g-klein','g-mittel','g-gross');S.classList.add('g-'+groesse);const q=form==='huelle'?120/.76:form==='cover'?120:128/.9,k=groesse==='klein';
  for(const[n,v]of[['l','0px'],['o','0px'],['r','0px'],['u','0px'],['kx',k?'42px':'16px'],['ky',k?'10px':'16px'],['ks',(k?92:104)/q]])w.style.setProperty('--'+n,v);lege()};
 klapp=()=>{};$('flaeche').onclick=null;
-function stelle(neu,melden){const g=groesse;if(neu.groesse){groesse=neu.groesse;if(platz==='aus'&&!neu.platz)platz='oben'}if(neu.platz)platz=neu.platz;offen=groesse==='gross'&&platz!=='aus';lage();ebene(true);if(g!==groesse&&offen)malen(true);if(melden)parent.postMessage({widget:{groesse,platz}},'*')}
+function stelle(neu,melden){const g=groesse;if(neu.groesse){groesse=neu.groesse;if(platz==='aus'&&!neu.platz)platz='oben'}if(neu.platz)platz=neu.platz;if(typeof neu.nurWidget==='boolean'){nurWidget=neu.nurWidget;if(nurWidget&&platz==='aus')platz='oben'}if(platz==='aus')nurWidget=false;insel.hidden=nurWidget;offen=groesse==='gross'&&platz!=='aus';lage();ebene(true);if(g!==groesse&&offen)malen(true);if(melden)parent.postMessage({widget:{groesse,platz,nurWidget}},'*')}
 // Ziehen geht überall außer auf Tasten, Liste und Lautstärke. Ein Klick auf den Balken springt im Song.
 function ziehe(griff,ding,ende){griff.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,input,#rolle,#text'))return;const x0=e.clientX,y0=e.clientY,l=ding.offsetLeft,t=ding.offsetTop;let los=false;ding.classList.remove('sanft');
   const zu=m=>{const x=(m.clientX-x0)/mass,y=(m.clientY-y0)/mass;if(m.pointerId!==e.pointerId||!los&&Math.hypot(x,y)<=3)return;if(!los){los=true;griff.setPointerCapture(e.pointerId);ding.classList.add('zieh')}ding.style.left=l+x+'px';ding.style.top=t+y+'px'},
@@ -314,8 +314,9 @@ for(const f of[f1,f2]){f.addEventListener('pointerdown',()=>f.style.zIndex=++obe
 const ARTEN=[['aus',W('Aus','Off')],['oben',W('Über allen Fenstern','Above all windows')],['normal',W('Wie ein normales Fenster','Like a normal window')],['unten',W('Auf dem Schreibtisch','On the desktop')]],STUFEN=[['klein',W('Klein','Small')],['mittel',W('Mittel','Medium')],['gross',W('Groß','Large')]];
 let menue=null;const zumachen=fokus=>{if(!menue)return;menue.remove();menue=null;$('zeichen').setAttribute('aria-expanded',false);if(fokus)(w.hidden?$('zeichen'):w).focus({preventScroll:true})};
 function oeffneMenue(x,y){zumachen();menue=bau('div','menue');menue.setAttribute('role','menu');menue.setAttribute('aria-label','Widget');
- const knopf=(name,an,tun)=>{const b=document.createElement('button');b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',an);b.textContent=name;b.onclick=()=>{zumachen(true);stelle(tun,true)};menue.append(b)};
+ const knopf=(name,an,tun,art='radio')=>{const b=document.createElement('button');b.setAttribute('role','menuitem'+art);b.setAttribute('aria-checked',an);b.textContent=name;b.onclick=()=>{zumachen(true);stelle(tun,true)};menue.append(b)};
  for(const[v,n]of ARTEN)knopf(n,v===platz,{platz:v});menue.append(document.createElement('hr'));for(const[v,n]of STUFEN)knopf(n,v===groesse,{groesse:v});
+ menue.append(document.createElement('hr'));knopf(W('Nur das Widget, ohne Insel oben','Only the widget, no island at the top'),nurWidget,{nurWidget:!nurWidget},'checkbox');
  S.append(menue);menue.style.left=Math.max(6,Math.min(B-menue.offsetWidth-6,x))+'px';menue.style.top=Math.max(30,Math.min(H-menue.offsetHeight-6,y))+'px';menue.querySelector('button').focus({preventScroll:true});
  menue.onkeydown=e=>{const a=[...menue.querySelectorAll('button')],i=a.indexOf(document.activeElement);if(e.key==='Escape')zumachen(true);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();a[(i+(e.key==='ArrowDown'?1:a.length-1))%a.length].focus()}}}
 w.oncontextmenu=e=>{e.preventDefault();oeffneMenue(e.clientX/mass,e.clientY/mass)};
